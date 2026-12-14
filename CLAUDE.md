@@ -27,6 +27,7 @@ npm run build:docs      # Generate JSDoc documentation
 - `Candidates` — create data quality candidates
 - `Models` — get/set active ML model
 - `Transactions` — search transaction history
+- `Documents` — semantic (vector) search over the project's indexed concepts and documents, via ai-api's `_ai/documents/_query`
 
 Each domain module instantiates its own `Api` internally, receiving the same config.
 
@@ -46,7 +47,7 @@ Tests live alongside source files as `*.spec.js`. Jest auto-mocks `node-fetch`. 
 
 ## Configuration
 
-The client reads from constructor params or environment variables: `DATAGRAPHS_PROJECT_ID`, `DATAGRAPHS_API_KEY`, `DATAGRAPHS_CLIENT_ID`, `DATAGRAPHS_CLIENT_SECRET`. Write operations (create, upsert, delete, merge, graphSearch) require `clientId`/`clientSecret` for OAuth.
+The client reads from constructor params or environment variables: `DATAGRAPHS_PROJECT_ID`, `DATAGRAPHS_API_KEY`, `DATAGRAPHS_CLIENT_ID`, `DATAGRAPHS_CLIENT_SECRET`. Write operations (create, upsert, delete, merge, graphSearch) and `documents.search` require `clientId`/`clientSecret` for OAuth.
 
 ## Publishing
 
