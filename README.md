@@ -70,6 +70,19 @@ const candidate = await datagraphs.candidates.create({
 });
 ```
 
+### Search documents
+
+See https://datalanguage.github.io/datagraphs-client-js/Documents.html#search
+
+Requires `clientId` and `clientSecret`.
+
+```js
+const documents = await datagraphs.documents.search({
+  query: "renewable energy policy",
+  contextSize: 10,
+});
+```
+
 ## Configuration
 
 Configuration options can either be passed as parameters to the DataGraphs constructor or set as environment variables. To find these values visit the `Applications` area of the [Data Graphs App](app.datagraphs.io)
