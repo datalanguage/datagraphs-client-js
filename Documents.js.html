@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="utf-8">
+    <title>Documents.js - Documentation</title>
+    
+    
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc.css">
+    <script src="scripts/nav.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav >
+    
+    <input type="text" id="nav-search" placeholder="Search" />
+    
+    <h2><a href="index.html">Home</a></h2><h2><a href="https://datagraphs.com" target="_blank" class="menu-item" id="website_link" >Data Graphs</a></h2><h2><a href="https://github.com/datalanguage/datagraphs-client-js" target="_blank" class="menu-item" id="website_link" >Github Repo</a></h2><h3>Classes</h3><ul><li><a href="ApiError.html">ApiError</a></li><li><a href="Candidates.html">Candidates</a><ul class='methods'><li data-type='method'><a href="Candidates.html#create">create</a></li></ul></li><li><a href="Concepts.html">Concepts</a><ul class='methods'><li data-type='method'><a href="Concepts.html#create">create</a></li><li data-type='method'><a href="Concepts.html#createBulk">createBulk</a></li><li data-type='method'><a href="Concepts.html#delete">delete</a></li><li data-type='method'><a href="Concepts.html#delete">delete</a></li><li data-type='method'><a href="Concepts.html#get">get</a></li><li data-type='method'><a href="Concepts.html#graphSearch">graphSearch</a></li><li data-type='method'><a href="Concepts.html#merge">merge</a></li><li data-type='method'><a href="Concepts.html#replace">replace</a></li><li data-type='method'><a href="Concepts.html#search">search</a></li><li data-type='method'><a href="Concepts.html#update">update</a></li><li data-type='method'><a href="Concepts.html#upsert">upsert</a></li><li data-type='method'><a href="Concepts.html#upsertBulk">upsertBulk</a></li></ul></li><li><a href="ConfigurationError.html">ConfigurationError</a></li><li><a href="DataGraphs.html">DataGraphs</a></li><li></li><li><a href="DataGraphsError.html">DataGraphsError</a></li><li><a href="Datasets.html">Datasets</a><ul class='methods'><li data-type='method'><a href="Datasets.html#all">all</a></li></ul></li><li><a href="Documents.html">Documents</a><ul class='methods'><li data-type='method'><a href="Documents.html#search">search</a></li></ul></li><li><a href="InvalidUrnError.html">InvalidUrnError</a></li><li><a href="Models.html">Models</a><ul class='methods'><li data-type='method'><a href="Models.html#getActive">getActive</a></li></ul></li><li><a href="Transactions.html">Transactions</a><ul class='methods'><li data-type='method'><a href="Transactions.html#search">search</a></li></ul></li></ul><h3><a href="global.html">Global</a></h3>
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">Documents.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>const Api = require("./Api");
+const checkCredentials = require("./utils/credentials");
+
+/**
+ * Documents
+ * @constructor
+ * @param {Object} configuration
+ * @param {string} configuration.projectId Your DataGraphs project id
+ * @param {string} configuration.apiKey - Your DataGraphs application API Key
+ * @param {string} configuration.clientId - Your DataGraphs application client id
+ * @param {string} configuration.clientSecret - Your DataGraphs application client secret
+ */
+function Documents({ projectId, apiKey, clientId, clientSecret } = {}) {
+  const api = new Api({ projectId, apiKey, clientId, clientSecret });
+
+  /**
+   * Semantic search over the project's concepts and ingested documents.
+   * Requires clientId and clientSecret to be configured.
+   * @function search
+   * @memberOf Documents#
+   * @param {Object} options
+   * @param {string} options.query - Natural-language phrase to search for
+   * @param {number} [options.contextSize] - Maximum number of documents to return (1-100)
+   * @param {string} [options.filter] - NQL filter over the indexed document fields
+   * @returns {Document[]} Documents ordered by relevance
+   */
+  this.search = async ({ query, contextSize, filter }) => {
+    checkCredentials({ clientId, clientSecret });
+    const res = await api.postJson("_ai/documents/_query", {
+      query,
+      contextSize,
+      filter,
+    });
+    return res.json();
+  };
+}
+
+exports = module.exports = Documents;
+
+/**
+ * @typedef Document Document
+ * @property {string} id - The URN of the matching concept or document
+ * @property {number} score - Cosine similarity between the query and the document; higher is more relevant
+ * @property {string} document - The indexed text of the concept or document
+ */
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    
+    
+</div>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.6.11</a> on Tue Dec 15 2026 11:26:07 GMT+0000 (Coordinated Universal Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/polyfill.js"></script>
+<script src="scripts/linenumber.js"></script>
+
+<script src="scripts/search.js" defer></script>
+
+
+
+</body>
+</html>
